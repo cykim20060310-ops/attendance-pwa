@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>행사 정보 입력 | 교회 출석체크</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="page-header">
+      <div class="flex-row gap-2">
+        <button class="btn btn-ghost btn-sm" id="backBtn" aria-label="뒤로가기">←</button>
+        <div>
+          <h1 class="page-header__title">행사 정보 입력</h1>
+          <p class="page-header__subtitle" id="listNameLabel">명단 정보를 불러오는 중...</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-body">
+      <div class="field">
+        <label class="field__label" for="eventNameInput">행사명 *</label>
+        <input type="text" id="eventNameInput" class="field__input" placeholder="예: 2026 MDA 해외연수 준비기도회" />
+      </div>
+      <div class="field">
+        <label class="field__label" for="eventDateInput">날짜 *</label>
+        <input type="date" id="eventDateInput" class="field__input" />
+      </div>
+      <div class="field">
+        <label class="field__label" for="eventLeaderInput">인도</label>
+        <input type="text" id="eventLeaderInput" class="field__input" placeholder="예: 김찬영 간사님" />
+      </div>
+      <div class="field">
+        <label class="field__label" for="eventAccompanistInput">반주</label>
+        <input type="text" id="eventAccompanistInput" class="field__input" placeholder="예: 이지윤" />
+      </div>
+
+      <button class="btn btn-primary btn-block mt-4" id="startAttendanceBtn">출석 시작</button>
+      <p id="statusMessage" class="text-muted mt-2 hidden"></p>
+    </main>
+  </div>
+
+  <script type="module" src="js/eventInfo.js"></script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(console.error);
+      });
+    }
+  </script>
+</body>
+</html>

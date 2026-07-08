@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>출석 체크 | 교회 출석체크</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- ============ 출석 체크 화면 ============ -->
+    <div id="checkView">
+      <header class="page-header">
+        <div class="flex-row gap-2" style="justify-content: space-between;">
+          <div class="flex-row gap-2">
+            <button class="btn btn-ghost btn-sm" id="backBtn" aria-label="뒤로가기">←</button>
+            <div>
+              <h1 class="page-header__title" id="eventNameLabel">출석 체크</h1>
+              <p class="page-header__subtitle" id="eventMetaLabel"></p>
+            </div>
+          </div>
+        </div>
+        <div class="search-bar mt-2" style="margin-bottom:0;">
+          <span>🔍</span>
+          <input type="text" id="memberSearchInput" placeholder="이름 검색" />
+        </div>
+      </header>
+
+      <main class="page-body">
+        <div class="flex-row gap-2 mt-2" style="justify-content: space-between;">
+          <button class="btn btn-outline btn-sm" id="selectAllBtn">전체 선택</button>
+          <button class="btn btn-outline btn-sm" id="deselectAllBtn">전체 해제</button>
+          <span class="group-section__count" id="totalCheckedLabel" style="font-size:14px;">0명 선택됨</span>
+        </div>
+
+        <div id="groupListArea" class="mt-4"></div>
+
+        <div id="loadingListState" class="empty-state">
+          <div class="empty-state__icon">⏳</div>
+          <p>명단을 불러오는 중...</p>
+        </div>
+      </main>
+
+      <!-- 하단 고정 결과 생성 버튼 -->
+      <div class="bottom-action-bar">
+        <button class="btn btn-primary btn-block" id="generateResultBtn">결과 생성</button>
+      </div>
+    </div>
+
+    <!-- ============ 결과 미리보기 화면 ============ -->
+    <div id="resultView" class="hidden">
+      <header class="page-header">
+        <div class="flex-row gap-2">
+          <button class="btn btn-ghost btn-sm" id="resultBackBtn" aria-label="출석 체크로 돌아가기">←</button>
+          <div>
+            <h1 class="page-header__title">결과 확인</h1>
+            <p class="page-header__subtitle">내용을 확인한 후 복사해주세요</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <div class="card">
+          <pre id="resultPreview" class="result-preview"></pre>
+        </div>
+
+        <button class="btn btn-primary btn-block mt-4" id="copyResultBtn">복사하기</button>
+        <button class="btn btn-ghost btn-block mt-2" id="finishBtn">완료</button>
+      </main>
+    </div>
+
+  </div>
+
+  <script type="module" src="js/attendance.js"></script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(console.error);
+      });
+    }
+  </script>
+</body>
+</html>

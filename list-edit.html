@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>새 명단 만들기 | 교회 출석체크</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="page-header">
+      <div class="flex-row gap-2">
+        <button class="btn btn-ghost btn-sm" id="backBtn" aria-label="뒤로가기">←</button>
+        <div>
+          <h1 class="page-header__title" id="pageTitle">새 명단 만들기</h1>
+          <p class="page-header__subtitle">명단 이름과 그룹, 이름을 입력해주세요</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-body">
+      <!-- 명단 기본 정보 -->
+      <div class="field">
+        <label class="field__label" for="listNameInput">명단 이름 *</label>
+        <input type="text" id="listNameInput" class="field__input" placeholder="예: 해외연수 준비기도회" />
+      </div>
+      <div class="field">
+        <label class="field__label" for="listDescInput">설명 (선택)</label>
+        <textarea id="listDescInput" class="field__textarea" style="min-height:60px" placeholder="예: 매주 수요일 저녁 진행하는 준비 기도회"></textarea>
+      </div>
+
+      <!-- 그룹 목록이 렌더링되는 영역 -->
+      <div id="groupListContainer"></div>
+
+      <!-- 그룹 추가 버튼 -->
+      <button class="btn btn-outline btn-block mt-2" id="addGroupBtn">+ 그룹 추가</button>
+
+      <!-- 저장 버튼 -->
+      <button class="btn btn-primary btn-block mt-4" id="saveListBtn">명단 저장하기</button>
+
+      <p id="statusMessage" class="text-muted mt-2 hidden"></p>
+    </main>
+  </div>
+
+  <!-- 그룹 카드 템플릿 (JS에서 clone하여 사용) -->
+  <template id="groupCardTemplate">
+    <div class="card group-edit-card mt-4" data-group-uid="">
+      <div class="flex-row" style="justify-content: space-between;">
+        <input type="text" class="field__input group-name-input" placeholder="그룹 이름 (예: 대학부)" style="font-weight:700; flex:1;" />
+        <button class="btn btn-ghost btn-sm remove-group-btn" style="margin-left:8px;" aria-label="그룹 삭제">🗑</button>
+      </div>
+      <div class="field mt-2" style="margin-bottom:0;">
+        <label class="field__label">이름 목록 (한 줄에 한 명씩, 엑셀 붙여넣기 가능)</label>
+        <textarea class="field__textarea group-names-textarea" placeholder="김찬영&#10;권태민&#10;이지윤"></textarea>
+        <p class="text-muted mt-2 group-name-count">0명 입력됨</p>
+      </div>
+    </div>
+  </template>
+
+  <script type="module" src="js/listEdit.js"></script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(console.error);
+      });
+    }
+  </script>
+</body>
+</html>

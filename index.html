@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>교회 출석체크</title>
+
+  <!-- PWA 설정 -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+  <!-- 공통 스타일 -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="page-header">
+      <h1 class="page-header__title">📋 출석체크</h1>
+      <p class="page-header__subtitle">저장된 명단을 선택하거나 새로 만들어보세요</p>
+    </header>
+
+    <main class="page-body">
+      <!-- 저장된 명단 검색창 -->
+      <div class="search-bar">
+        <span>🔍</span>
+        <input type="text" id="listSearchInput" placeholder="명단 검색" />
+      </div>
+
+      <!-- 로딩 상태 표시 -->
+      <div id="loadingState" class="empty-state hidden">
+        <div class="empty-state__icon">⏳</div>
+        <p>명단을 불러오는 중...</p>
+      </div>
+
+      <!-- 저장된 명단 목록이 렌더링될 영역 -->
+      <section id="listContainer"></section>
+
+      <!-- 명단이 하나도 없을 때 -->
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-state__icon">📭</div>
+        <p>아직 저장된 명단이 없습니다.</p>
+        <p class="text-muted">우측 하단 + 버튼을 눌러 새 명단을 만들어보세요.</p>
+      </div>
+
+      <!-- 검색 결과가 없을 때 -->
+      <div id="noResultState" class="empty-state hidden">
+        <div class="empty-state__icon">🔎</div>
+        <p>검색 결과가 없습니다.</p>
+      </div>
+    </main>
+
+    <!-- 새 명단 만들기 버튼 -->
+    <button class="fab" id="createListBtn" aria-label="새 명단 만들기">+</button>
+  </div>
+
+  <!-- 진입점 스크립트 (ES Module) -->
+  <script type="module" src="js/main.js"></script>
+
+  <!-- 서비스 워커 등록 -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(console.error);
+      });
+    }
+  </script>
+</body>
+</html>
